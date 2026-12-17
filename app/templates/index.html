@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Marketing Campaign Prediction</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>🏦 Bank Marketing Campaign Prediction</h1>
+            <p class="subtitle">Predict customer subscription likelihood using Machine Learning</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="card">
+            <h2>Customer Information</h2>
+            <p class="form-description">Fill in the customer details below to predict whether they will subscribe to a term deposit.</p>
+
+            <form id="prediction-form">
+                <!-- Personal Information -->
+                <fieldset>
+                    <legend>Personal Details</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="18" max="100" required placeholder="e.g. 35">
+                        </div>
+                        <div class="form-group">
+                            <label for="job">Job</label>
+                            <select id="job" name="job" required>
+                                <option value="">Select job type</option>
+                                <option value="admin.">Admin</option>
+                                <option value="blue-collar">Blue-collar</option>
+                                <option value="entrepreneur">Entrepreneur</option>
+                                <option value="housemaid">Housemaid</option>
+                                <option value="management">Management</option>
+                                <option value="retired">Retired</option>
+                                <option value="self-employed">Self-employed</option>
+                                <option value="services">Services</option>
+                                <option value="student">Student</option>
+                                <option value="technician">Technician</option>
+                                <option value="unemployed">Unemployed</option>
+                                <option value="unknown">Unknown</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="marital">Marital Status</label>
+                            <select id="marital" name="marital" required>
+                                <option value="">Select status</option>
+                                <option value="married">Married</option>
+                                <option value="single">Single</option>
+                                <option value="divorced">Divorced</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="education">Education</label>
+                            <select id="education" name="education" required>
+                                <option value="">Select education</option>
+                                <option value="primary">Primary</option>
+                                <option value="secondary">Secondary</option>
+                                <option value="tertiary">Tertiary</option>
+                                <option value="unknown">Unknown</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Financial Information -->
+                <fieldset>
+                    <legend>Financial Details</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="balance">Average Yearly Balance (€)</label>
+                            <input type="number" id="balance" name="balance" required placeholder="e.g. 1500">
+                        </div>
+                        <div class="form-group">
+                            <label for="default">Has Credit Default?</label>
+                            <select id="default" name="default" required>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="housing">Has Housing Loan?</label>
+                            <select id="housing" name="housing" required>
+                                <option value="">Select</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="loan">Has Personal Loan?</label>
+                            <select id="loan" name="loan" required>
+                                <option value="">Select</option>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Campaign Information -->
+                <fieldset>
+                    <legend>Campaign Details</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="contact">Contact Type</label>
+                            <select id="contact" name="contact" required>
+                                <option value="">Select contact type</option>
+                                <option value="cellular">Cellular</option>
+                                <option value="telephone">Telephone</option>
+                                <option value="unknown">Unknown</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="day">Last Contact Day of Month</label>
+                            <input type="number" id="day" name="day" min="1" max="31" required placeholder="e.g. 15">
+                        </div>
+                        <div class="form-group">
+                            <label for="month">Last Contact Month</label>
+                            <select id="month" name="month" required>
+                                <option value="">Select month</option>
+                                <option value="jan">January</option>
+                                <option value="feb">February</option>
+                                <option value="mar">March</option>
+                                <option value="apr">April</option>
+                                <option value="may">May</option>
+                                <option value="jun">June</option>
+                                <option value="jul">July</option>
+                                <option value="aug">August</option>
+                                <option value="sep">September</option>
+                                <option value="oct">October</option>
+                                <option value="nov">November</option>
+                                <option value="dec">December</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="campaign">Contacts This Campaign</label>
+                            <input type="number" id="campaign" name="campaign" min="1" required placeholder="e.g. 2">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Previous Campaign -->
+                <fieldset>
+                    <legend>Previous Campaign Info</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="pdays">Days Since Last Contact</label>
+                            <input type="number" id="pdays" name="pdays" min="-1" value="-1" required>
+                            <small>-1 means not previously contacted</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="previous">Previous Contacts</label>
+                            <input type="number" id="previous" name="previous" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="poutcome">Previous Outcome</label>
+                            <select id="poutcome" name="poutcome" required>
+                                <option value="unknown">Unknown</option>
+                                <option value="success">Success</option>
+                                <option value="failure">Failure</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="button-row">
+                    <button type="submit" id="submit-btn" class="btn-predict">
+                        <span id="btn-text">Predict Subscription</span>
+                        <span id="btn-loading" class="loading-spinner" style="display: none;"></span>
+                    </button>
+                    <button type="button" id="reset-btn" class="btn-reset">Reset Form</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Prediction Result -->
+        <div id="result-section" class="card result-card" style="display: none;">
+            <h2>Prediction Result</h2>
+            <div id="result-content"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Bank Marketing Campaign Prediction — ML Project | Built with Flask & scikit-learn</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

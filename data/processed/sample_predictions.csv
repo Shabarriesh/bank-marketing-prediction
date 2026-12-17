@@ -1,0 +1,5 @@
+Customer_Profile,Predicted_Class,Subscribe_Probability_Pct
+"Management, age 35, housing loan, no prior contact",yes,52.01
+"Retired, age 68, no loans, previous success",yes,95.75
+"Student, age 22, single, no loans, cellular",yes,83.52
+"Blue-collar, age 42, loans, 6 calls in May",no,4.35

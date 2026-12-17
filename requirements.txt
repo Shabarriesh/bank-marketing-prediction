@@ -1,0 +1,16 @@
+# Bank Marketing Campaign Prediction — Dependencies
+
+# Data Science & Notebook
+pandas>=3.0
+numpy>=2.0
+scikit-learn>=1.9
+matplotlib>=3.11
+seaborn>=0.13
+joblib>=1.6
+jupyter>=1.1
+nbformat>=5.10
+
+# Web App & Deployment
+flask>=3.1
+flask-cors>=6.0
+gunicorn>=27.0
